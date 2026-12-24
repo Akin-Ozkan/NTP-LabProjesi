@@ -2,15 +2,15 @@
 #define PROJE_EXAM_H
 
 #include "Assessment.h"
-#include <string>
+
 class Exam: public Assessment
 {
 private:
     double minScore;
 public:
-    Exam(std::string, double);
+    Exam(std::string, double, double);
     double getMaxScore() const override;
-    double contribution(bool);
+    double contribution(double) const override;
     bool isPassing(double) const override;
 };
 

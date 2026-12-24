@@ -1,19 +1,7 @@
-// class Homework: public Assessment
-// {
-// private:
-//     double maxScore;
-// public:
-//     Homework();
-//     double getMaxScore() override;
-//     double contribution(double);
-// };
-
 #include "Homework.h"
-#include <string>
 
-Homework::Homework(std::string name, double weight): Assessment(name, weight)
+Homework::Homework(std::string name, double weight, double maxScore): Assessment(name, weight), maxScore(maxScore)
 {
-
 }
 
 double Homework::getMaxScore() const
@@ -21,6 +9,6 @@ double Homework::getMaxScore() const
 
 }
 
-double Homework::contribution(double)
+double Homework::contribution(double) const
 {
 }

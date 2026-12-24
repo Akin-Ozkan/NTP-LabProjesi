@@ -13,12 +13,13 @@ private:
     std::string name;
     double weight;
 public:
-    Assessment();
+    Assessment(std::string, double);
+    virtual ~Assessment() = default;
     virtual double getWeight();
-    virtual double getMaxScore() = 0;
-    virtual void validateScore(double);
-    virtual double contribution() = 0;
-    virtual bool isPassing(double);
+    virtual double getMaxScore() const = 0;
+    virtual void validateScore(double) const = 0;
+    virtual double contribution() const = 0;
+    virtual bool isPassing(double) const;
 };
 
 

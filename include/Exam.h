@@ -1,21 +1,17 @@
-//
-// Created by akin on 12/23/26.
-//
-
 #ifndef PROJE_EXAM_H
 #define PROJE_EXAM_H
 
 #include "Assessment.h"
-
+#include <string>
 class Exam: public Assessment
 {
 private:
     double minScore;
 public:
-    Exam();
-    double getMaxScore() override;
+    Exam(std::string, double);
+    double getMaxScore() const override;
     double contribution(bool);
-    bool isPassing(double);
+    bool isPassing(double) const override;
 };
 
 

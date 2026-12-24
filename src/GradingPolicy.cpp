@@ -1,5 +1,14 @@
-//
-// Created by akin on 12/23/26.
-//
+// class GradingPolicy
+// {
+// public:
+//     GradingPolicy();
+//     virtual std::string letterFor(double, bool) = 0;
+// };
 
 #include "GradingPolicy.h"
+#include <string>
+
+GradingPolicy::GradingPolicy()
+{
+
+}

@@ -7,7 +7,7 @@
 
 #include "GradingPolicy.h"
 
-class PassFailGrading
+class PassFailGrading: public GradingPolicy
 {
     public:
     PassFailGrading();

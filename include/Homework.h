@@ -12,8 +12,8 @@ class Homework: public Assessment
 private:
     double maxScore;
 public:
-    Homework();
-    double getMaxScore() override;
+    Homework(std::string, double);
+    double getMaxScore() const override;
     double contribution(double);
 };
 

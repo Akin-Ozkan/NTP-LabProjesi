@@ -7,7 +7,7 @@ class LetterGrading: public GradingPolicy
 {
 public:
     LetterGrading();
-    std::string letterFor(double, bool) override;
+    std::string letterFor(double, bool) const override;
 };
 
 

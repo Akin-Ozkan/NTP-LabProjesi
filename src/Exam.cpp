@@ -10,7 +10,7 @@ double Exam::getMaxScore() const
 
 }
 
-double Exam::contribution(dobuble score) const
+double Exam::contribution(double score) const
 {
 
 }

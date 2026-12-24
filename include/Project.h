@@ -8,9 +8,9 @@ class Project: public Assessment
 private:
     double bonusLimit;
 public:
-    Project();
-    double getMaxScore();
-    double contribution(double);
+    Project(std::string, double, double);
+    double getMaxScore() const override;
+    double contribution(double) const override;
 };
 
 

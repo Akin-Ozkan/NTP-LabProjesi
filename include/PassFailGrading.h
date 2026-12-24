@@ -7,7 +7,7 @@ class PassFailGrading: public GradingPolicy
 {
     public:
     PassFailGrading();
-    std::string letterFor(double, bool);
+    std::string letterFor(double, bool) const override;
 };
 
 

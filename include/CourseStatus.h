@@ -1,3 +1,7 @@
+// Yazan: Mehmet Akif Ağlık
+// Tarih: 24.12.2026
+// Açıklama: Ders durumları için enumeration tanımı
+
 #ifndef COURSE_STATUS_H
 #define COURSE_STATUS_H
 
@@ -9,7 +13,7 @@ enum class CourseStatus {
     Finalized
 };
 
-inline std::string courseStatusToString(CourseStatus status) {
+inline std::string getCourseStatus(CourseStatus status) {
     switch (status) {
     case CourseStatus::Open:
         return "Open";

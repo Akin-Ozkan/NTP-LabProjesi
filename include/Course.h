@@ -1,3 +1,7 @@
+// Yazan: Mehmet Akif Ağlık
+// Tarih: 24.12.2026
+// Açıklama: Açılan bir dersin yapılabilecek işlemleri için class
+
 #ifndef COURSE_H
 #define COURSE_H
 
@@ -10,8 +14,6 @@
 #include "Student.h"
 #include "Assessment.h"
 #include "GradingPolicy.h"
-
-using namespace std;
 
 class Course {
     int courseID;

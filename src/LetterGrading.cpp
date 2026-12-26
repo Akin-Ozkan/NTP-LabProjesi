@@ -7,7 +7,7 @@ LetterGrading::LetterGrading()
 
 std::string LetterGrading::letterFor(double average, bool passed) const
 {
-    if (!isPassing(score)) return "FF";
+    if (!passed) return "FF";
     else if (average >= 90) return "AA";
     else if (average >= 85) return "BA";
     else if (average >= 80) return "BB";

@@ -11,7 +11,7 @@
 using namespace std;
 
 Enrollment::Enrollment(Student* student, int numAssessments): student(student),
-    scores(numAssessments > 0 ? numAssessments : 0, 0.0),{}
+    scores(numAssessments > 0 ? numAssessments : 0, 0.0){}
 
 void Enrollment::setScore(int index, double score) {
     if (index < 0 || index >= static_cast<int>(scores.size())) {

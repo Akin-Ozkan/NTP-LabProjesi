@@ -12,9 +12,9 @@ int maxCredits;
 public:
 Student(int userID,std::string name,std::string username,std::string password,int maxCredits);
 int getMaxCredits() const;
-virtual std::string getRole() override;
+virtual std::string getRole() const override;
 virtual void showMenu(Department& dept) override;
-virtual void printProperties() override;
+virtual void printProperties() const override;
 
 };
 

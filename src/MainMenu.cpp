@@ -5,6 +5,7 @@
 #include "MainMenu.h"
 #include "Department.h"
 #include "User.h"
+#include "Course.h"
 #include <iostream>
 #include <string>
 
@@ -39,7 +40,8 @@ void MainMenu::show() {
 
             User* user = dept.login(username, password);
             if (user != nullptr) {
-                cout << "Hoş geldiniz, " << user->getName() << " (" << user->getRole() == "Student") ? "Öğrenci" : "Öğretim Elemanı" << ")\n";
+                string roleLabel = (user->getRole() == "Student") ? "Öğrenci" : "Öğretim Elemanı";
+                cout << "Hoş geldiniz, " << user->getName() << " (" << roleLabel << ")\n";
                 user->showMenu(dept);
             }
             else {
@@ -48,7 +50,9 @@ void MainMenu::show() {
             break;
         }
         case 2:
-            dept.listCourses();
+            for (Course* c : dept.getCourses()) {
+                c->printProperties();
+            }
             break;
         case 3:
             cout << "Sistemden çıkılıyor...\n";

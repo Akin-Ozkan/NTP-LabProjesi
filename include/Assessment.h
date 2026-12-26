@@ -10,10 +10,11 @@ private:
     double weight;
 public:
     Assessment(std::string, double);
+    std::string getName() const;
     virtual ~Assessment() = default;
     virtual double getWeight() const;
     virtual double getMaxScore() const = 0;
-    virtual void validateScore(double) const = 0;
+    virtual void validateScore(double) const;
     virtual double contribution(double) const = 0;
     virtual bool isPassing(double) const;
 };

@@ -1,5 +1,5 @@
-// Yazan: Ad Soyad
-// Tarih: 27.12.2026
+// Yazan: Mehmet Akif Ağlık
+// Tarih: 26.12.2026
 // Açıklama: Course classının fonksiyon tanımlamaları
 
 #include "Course.h"

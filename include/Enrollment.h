@@ -1,6 +1,6 @@
 // Yazan: Mehmet Akif Ağlık
 // Tarih: 24.12.2026
-// Açıklama: Bir öğrencinin ders kaydını, notlarını ve ortalamsını tutan class
+// Açıklama: Bir öğrencinin ders kaydını, notlarını ve ortalamasını tutan class
 
 #ifndef ENROLLMENT_H
 #define ENROLLMENT_H
@@ -16,8 +16,8 @@ using namespace std;
 class Enrollment{
 	Student* student;
 	vector<double> scores;
-	double average;
-	string letterGrade;
+	double average = 0;
+	string letterGrade = "";
 
 public:
 	Enrollment(Student* student, int numAssessments = 0);

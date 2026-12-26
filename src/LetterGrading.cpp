@@ -1,18 +1,20 @@
 #include "LetterGrading.h"
 
-// class LetterGrading: public GradingPolicy
-// {
-// public:
-//     LetterGrading();
-//     std::string letterFor(double, bool) const override;
-// };
-
 LetterGrading::LetterGrading()
 {
 
 }
 
-std::string letterFor(double, bool) const
+std::string LetterGrading::letterFor(double average, bool passed) const
 {
-
+    if (!isPassing(score)) return "FF";
+    else if (average >= 90) return "AA";
+    else if (average >= 85) return "BA";
+    else if (average >= 80) return "BB";
+    else if (average >= 75) return "CB";
+    else if (average >= 70) return "CC";
+    else if (average >= 65) return "DC";
+    else if (average >= 60) return "DD";
+    else if (average >= 50) return "FD";
+    else return "FF";
 }

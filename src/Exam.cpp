@@ -7,15 +7,16 @@ Exam::Exam(std::string name, double weight, double minScore): Assessment( name, 
 
 double Exam::getMaxScore() const
 {
-
+    return 100;
 }
 
 double Exam::contribution(double score) const
 {
-
+    return getWeight() * score / getMaxScore();
 }
 
-bool Exam::isPassing(double) const
+bool Exam::isPassing(double score) const
 {
-
+    if (score >= minScore) return true;
+    else return false;
 }

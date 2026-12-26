@@ -9,12 +9,7 @@ double Assessment::getWeight() const
     return weight;
 }
 
-double Assessment::contribution(double score) const
-{
-
-}
-
-bool Assessment::isPassing(double) const
+bool Assessment::isPassing(double score) const
 {
     return true;
 }

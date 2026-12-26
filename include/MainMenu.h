@@ -6,14 +6,13 @@
 #define MAIN_MENU_H
 
 #include "Menu.h"
-
 #include "Department.h"
 
 class MainMenu : public Menu {
     Department& dept;
 
 public:
-    explicit MainMenu(Department& dept);
+    MainMenu(Department& dept);
     void show();
 };
 

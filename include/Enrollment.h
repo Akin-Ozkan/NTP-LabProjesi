@@ -1,6 +1,6 @@
 // Yazan: Mehmet Akif Ağlık
 // Tarih: 24.12.2026
-// Aciklama: Bir öğrencinin ders kaydını, notlarını ve ortalamsını tutan class
+// Açıklama: Bir öğrencinin ders kaydını, notlarını ve ortalamsını tutan class
 
 #ifndef ENROLLMENT_H
 #define ENROLLMENT_H

@@ -1,6 +1,6 @@
 // Yazan: Mehmet Akif Ağlık
 // Tarih: 24.12.2026
-// Aciklama: Ders durumları için enumeration tanımı
+// Açıklama: Ders durumları için enumeration tanımı
 
 #ifndef COURSE_STATUS_H
 #define COURSE_STATUS_H

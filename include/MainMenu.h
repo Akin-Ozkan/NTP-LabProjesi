@@ -1,6 +1,6 @@
 // Yazan: Mehmet Akif Ağlık
 // Tarih: 24.12.2026
-// Aciklama: Kullanıcı girişi ve menü yönlendirmesi için class
+// Açıklama: Kullanıcı girişi ve menü yönlendirmesi için class
 
 #ifndef MAIN_MENU_H
 #define MAIN_MENU_H

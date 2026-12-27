@@ -1,3 +1,4 @@
+// Yazan: Akın Özkan | Geçme barajlı harf notu hesaplama politikası.
 #ifndef PROJE_LETTERGRADING_H
 #define PROJE_LETTERGRADING_H
 

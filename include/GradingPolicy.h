@@ -1,3 +1,4 @@
+// Yazan: Akın Özkan | Notlandırma politikaları için soyut taban arayüzü.
 #ifndef PROJE_GRADINGPOLICY_H
 #define PROJE_GRADINGPOLICY_H
 

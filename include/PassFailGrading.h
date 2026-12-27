@@ -1,3 +1,4 @@
+// Yazan: Akın Özkan | Geçti veya kaldı yazan (YT/YZ) notlandırma politikası.
 #ifndef PROJE_PASSFAILGRADING_H
 #define PROJE_PASSFAILGRADING_H
 

@@ -1,3 +1,4 @@
+// Yazan: Akın Özkan | Bonus limitli proje değerlendirme sınıfı tanımı.
 #ifndef PROJE_PROJECT_H
 #define PROJE_PROJECT_H
 

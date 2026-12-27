@@ -1,3 +1,4 @@
+// Yazan: Akın Özkan | Sabit 100 puanlık sınav değerlendirme sınıfı.
 #ifndef PROJE_EXAM_H
 #define PROJE_EXAM_H
 

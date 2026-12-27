@@ -1,3 +1,4 @@
+// Yazan: Akın Özkan | Değerlendirme taban sınıfı, ağırlık ve doğrulama arayüzü.
 #ifndef PROJE_ASSESSMENT_H
 #define PROJE_ASSESSMENT_H
 

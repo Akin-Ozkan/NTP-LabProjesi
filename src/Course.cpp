@@ -33,7 +33,6 @@ Course::~Course() {
         delete a;
     }
     assessments.clear();
-
 }
 
 int Course::getID() const {
@@ -74,7 +73,7 @@ void Course::addAssessment(Assessment* a) {
         totalWeight += existing->getWeight();
     }
 
-    if (totalWeight + a->getWeight() > 100.0 + 1e-9) {
+    if (totalWeight + a->getWeight() > 100.0) {
         throw InvalidWeight("Toplam ağırlık 100'ü aşamaz.");
     }
 
@@ -98,14 +97,14 @@ void Course::enroll(Student* s) {
     if (s == nullptr) {
         throw NotFound("Geçersiz öğrenci.");
     }
-    if (static_cast<int>(enrollments.size()) >= capacity) {
+    if (enrollments.size() >= capacity) {
         throw CourseFull("Ders kapasitesi dolu.");
     }
     if (hasStudent(s->getID())) {
         throw DuplicateEnrollment("Öğrenci bu derse zaten kayıtlı.");
     }
 
-    enrollments.emplace_back(s, static_cast<int>(assessments.size()));
+    enrollments.push_back(Enrollment(s, assessments.size()));
 }
 
 void Course::drop(int studentID) {
@@ -113,10 +112,10 @@ void Course::drop(int studentID) {
         throw InvalidStatus("Ders bırakma yalnızca ders açık durumdayken yapılabilir.");
     }
 
-    for (size_t i = 0; i < enrollments.size(); ++i) {
+    for (int i = 0; i < enrollments.size(); ++i) {
         if (enrollments[i].getStudent() != nullptr &&
             enrollments[i].getStudent()->getID() == studentID) {
-            enrollments.erase(enrollments.begin() + static_cast<long long>(i));
+            enrollments.erase(enrollments.begin() + i);
             return;
         }
     }
@@ -134,16 +133,16 @@ void Course::startGrading() {
         totalWeight += a->getWeight();
     }
 
-    if (totalWeight < 100.0 - 1e-9 || totalWeight > 100.0 + 1e-9) {
+    if (totalWeight != 100.0) {
         throw InvalidWeight("Not girişini başlatmak için toplam ağırlık tam 100 olmalıdır.");
     }
 
     for (Enrollment& e : enrollments) {
         if (e.getScores().size() < assessments.size()) {
-            Enrollment updated(e.getStudent(), static_cast<int>(assessments.size()));
+            Enrollment updated(e.getStudent(), assessments.size());
             const vector<double>& oldScores = e.getScores();
-            for (size_t i = 0; i < oldScores.size(); ++i) {
-                updated.setScore(static_cast<int>(i), oldScores[i]);
+            for (int i = 0; i < oldScores.size(); ++i) {
+                updated.setScore(i, oldScores[i]);
             }
             e = updated;
         }
@@ -156,11 +155,11 @@ void Course::enterScore(int studentID, int index, double score) {
     if (status != CourseStatus::Grading) {
         throw InvalidStatus("Notlar yalnızca ders notlandırma durumundayken girilebilir.");
     }
-    if (index < 0 || index >= static_cast<int>(assessments.size())) {
+    if (index < 0 || index >= assessments.size()) {
         throw NotFound("Geçersiz değerlendirme indeksi.");
     }
 
-    assessments[index]->validateScore(score);
+    assessments[index]->validateSchore(score);
 
     for (Enrollment& e : enrollments) {
         if (e.getStudent() != nullptr && e.getStudent()->getID() == studentID) {
@@ -185,7 +184,7 @@ void Course::finalizeGrades() {
 
         bool passed = true;
         const vector<double>& scores = e.getScores();
-        for (size_t i = 0; i < assessments.size(); ++i) {
+        for (int i = 0; i < assessments.size(); ++i) {
             double score = (i < scores.size()) ? scores[i] : 0.0;
             if (!assessments[i]->isPassing(score)) {
                 passed = false;
@@ -222,7 +221,7 @@ void Course::printGradeList() const {
             << setw(18) << (s ? s->getName() : "-");
 
         const vector<double>& scores = e.getScores();
-        for (size_t i = 0; i < assessments.size(); ++i) {
+        for (int i = 0; i < assessments.size(); ++i) {
             double score = (i < scores.size()) ? scores[i] : 0.0;
             cout << setw(10) << score;
         }

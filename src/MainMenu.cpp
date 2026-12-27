@@ -40,8 +40,8 @@ void MainMenu::show() {
 
             User* user = dept.login(username, password);
             if (user != nullptr) {
-                string roleLabel = (user->getRole() == "Student") ? "Öğrenci" : "Öğretim Elemanı";
-                cout << "Hoş geldiniz, " << user->getName() << " (" << roleLabel << ")\n";
+                string roleLabel = (user->getRole() == "Student") ? " (Öğrenci)" : " (Öğretim Elemanı)";
+                cout << "Hoş geldiniz, " << user->getName() << roleLabel << endl;
                 user->showMenu(dept);
             }
             else {

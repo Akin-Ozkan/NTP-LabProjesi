@@ -19,9 +19,9 @@ User(int userID,std::string name,std::string username,std::string password);
 int getID() const;
 std::string getName() const;
 bool checkAccount(std::string username,std::string password) const;
-virtual std::string getRole() = 0;
+virtual std::string getRole() const = 0;
 virtual void showMenu(Department& dept)=0;
-virtual void printProperties()=0;
+virtual void printProperties() const = 0;
 virtual ~User(){}
 
 };

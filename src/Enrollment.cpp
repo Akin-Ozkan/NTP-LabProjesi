@@ -1,33 +1,57 @@
+// Yazan: Mehmet Akif Ağlık
+// Tarih: 26.12.2026
+// Açıklama: Enrollment classının fonksiyon tanımlamaları
+
 #include "Enrollment.h"
+#include "Assessment.h"
+#include "Exceptions.h"
 
-Enrollment(Student* student, int numAssessments = 0) {
+#include <cmath>
 
+using namespace std;
+
+Enrollment::Enrollment(Student* student, int numAssessments): student(student),
+    scores(numAssessments > 0 ? numAssessments : 0, 0.0){}
+
+void Enrollment::setScore(int index, double score) {
+    if (index < 0 || index >= static_cast<int>(scores.size())) {
+        throw NotFound("Geçersiz Değerlendirme indeksi.");
+    }
+    scores[index] = score;
 }
 
-void setScore(int index, double score) {
+double Enrollment::calculateAverage(vector<Assessment*>& assessments) {
+    double total = 0.0;
 
+    for (size_t i = 0; i < assessments.size(); ++i) {
+        double score = (i < scores.size()) ? scores[i] : 0.0;
+        total += assessments[i]->contribution(score);
+    }
+
+    if (total > 100.0) {
+        total = 100.0;
+    }
+
+    average = round(total * 100.0) / 100.0;
+    return average;
 }
 
-double calculateAverage(vector<Assessment*>& assessments) {
-
+void Enrollment::setLetterGrade(string g) {
+    letterGrade = g;
 }
 
-void setLetterGrade(string) {
-
+Student* Enrollment::getStudent() const {
+    return student;
 }
 
-Student* getStudent() const {
-
+double Enrollment::getAverage() const {
+    return average;
 }
 
-double getAverage() const {
-
+string Enrollment::getLetterGrade() const {
+    return letterGrade;
 }
 
-string getLetterGrade() const {
-
-}
-
-const vector<double>& getScores() const {
-
+const vector<double>& Enrollment::getScores() const {
+    return scores;
 }

@@ -4,12 +4,12 @@
 #ifndef PROJE_STUDENTMENU_H
 #define PROJE_STUDENTMENU_H
 
-#include "Menu.h" // 4. uyenin fonksiyonlar lazim
+#include "Menu.h"
 #include "Student.h"
 
 class Department;
 
-class StudentMenu : public Menu //ayni sekil bundada
+class StudentMenu : public Menu
 {
 private:
 Department& department;
@@ -21,13 +21,6 @@ void viewGrades();
 public:
 StudentMenu(Department&,Student&);
 void show();
-
-
-
-
-
-
-
 
 };
 

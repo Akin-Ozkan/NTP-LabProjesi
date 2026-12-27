@@ -18,7 +18,7 @@
 using namespace std;
 
 int main() {
-    setlocale(LC_ALL, "Turkish");
+    setlocale(LC_CTYPE, ".UTF-8");
 
     Department dept("Bilgisayar Mühendisliği");
 

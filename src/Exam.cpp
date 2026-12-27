@@ -1,3 +1,4 @@
+// Yazan: Akın Özkan
 #include "Exam.h"
 
 Exam::Exam(std::string name, double weight, double minScore): Assessment( name, weight), minScore(minScore)

@@ -1,3 +1,4 @@
+// Yazan: Akın Özkan
 #include "Homework.h"
 #include <stdexcept>
 

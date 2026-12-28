@@ -1,12 +1,14 @@
 // created by Kerem on 12/27/2026
-// Ogrenci menusu islemleri
+// Öğrenci menüsü işlemleri
 
 #include "StudentMenu.h"
 #include "Department.h"
 #include "Course.h"
 #include "CourseStatus.h"
 #include "Exceptions.h"
+#include "ClearScreen.h"
 #include <iostream>
+#include <limits>
 #include <vector>
 
 using namespace std;
@@ -19,14 +21,19 @@ void StudentMenu::show() {
     int choice = 0;
 
     while (choice != 5) {
-        cout << "\n--- Ogrenci Menusu ---" << endl;
+        clearScreen();
+        cout << "\n--- Öğrenci Menüsü ---" << endl;
         cout << "1. Dersleri listele" << endl;
         cout << "2. Derse kaydol" << endl;
-        cout << "3. Dersi birak" << endl;
-        cout << "4. Derslerimi ve notlarimi goster" << endl;
+        cout << "3. Dersi bırak" << endl;
+        cout << "4. Derslerimi ve notlarımı göster" << endl;
         cout << "5. Oturumu kapat" << endl;
-        cout << "Seciminiz: ";
-        cin >> choice;
+        cout << "Seçiminiz: ";
+
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
 
         switch (choice) {
             case 1:
@@ -42,10 +49,10 @@ void StudentMenu::show() {
                 viewGrades();
                 break;
             case 5:
-                cout << "Cikis yapildi." << endl;
+                cout << "Çıkış yapıldı." << endl;
                 break;
             default:
-                cout << "Gecersiz secim." << endl;
+                cout << "Geçersiz seçim." << endl;
                 break;
         }
     }
@@ -55,7 +62,7 @@ void StudentMenu::listCourses() {
     vector<Course*> courses = department.getCourses();
 
     if (courses.empty()) {
-        cout << "Acik ders yok." << endl;
+        cout << "Açık ders yok." << endl;
         return;
     }
 
@@ -65,10 +72,10 @@ void StudentMenu::listCourses() {
     }
 }
 
-// ogrenciyi secilen derse kaydeder
+// öğrenciyi seçilen derse kaydeder
 void StudentMenu::enrollCourses() {
     int courseID;
-    cout << "Ders kimligi: ";
+    cout << "Ders kimliği: ";
     cin >> courseID;
 
     try {
@@ -84,21 +91,21 @@ void StudentMenu::enrollCourses() {
     }
 }
 
-// ogrencinin secilen dersi birakmasini saglar
+// öğrencinin seçilen dersi bırakmasını sağlar
 void StudentMenu::dropCourses() {
     int courseID;
-    cout << "Birakilacak ders kimligi: ";
+    cout << "Bırakılacak ders kimliği: ";
     cin >> courseID;
 
     try {
         Course* c = department.findCourse(courseID);
         if (c == nullptr) {
-            cout << "Ders bulunamadi." << endl;
+            cout << "Ders bulunamadı." << endl;
             return;
         }
 
         c->drop(currentStudent.getID());
-        cout << courseID << " kodlu dersi biraktiniz." << endl;
+        cout << courseID << " kodlu dersi bıraktınız." << endl;
         cout << "Toplam kredi: " << department.totalCredits(currentStudent.getID())
              << "/" << currentStudent.getMaxCredits() << endl;
     }
@@ -107,12 +114,12 @@ void StudentMenu::dropCourses() {
     }
 }
 
-// kayitli dersleri ve not durumunu gosterir
+// kayıtlı dersleri ve not durumunu gösterir
 void StudentMenu::viewGrades() {
     vector<Course*> courses = department.getCourses();
     bool found = false;
 
-    cout << "\n--- Derslerim ve Notlarim ---" << endl;
+    cout << "\n--- Derslerim ve Notlarım ---" << endl;
     for (int i = 0; i < courses.size(); i++) {
         if (courses[i]->hasStudent(currentStudent.getID())) {
             found = true;
@@ -122,14 +129,14 @@ void StudentMenu::viewGrades() {
             if (courses[i]->getStatus() != CourseStatus::Open) {
                 courses[i]->printGradeList();
             } else {
-                cout << "Not girisi henuz baslamadi." << endl;
+                cout << "Not girişi henüz başlamadı." << endl;
             }
             cout << "-----------------------------" << endl;
         }
     }
 
     if (!found) {
-        cout << "Kayitli ders yok." << endl;
+        cout << "Kayıtlı ders yok." << endl;
     } else {
         cout << "Toplam kredi: " << department.totalCredits(currentStudent.getID())
              << "/" << currentStudent.getMaxCredits() << endl;

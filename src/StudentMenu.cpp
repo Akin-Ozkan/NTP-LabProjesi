@@ -13,6 +13,14 @@
 
 using namespace std;
 
+namespace {
+void pauseForUser() {
+    cout << "Devam etmek için Enter'a basın...";
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.get();
+}
+} // namespace
+
 StudentMenu::StudentMenu(Department& dept, Student& student)
     : department(dept), currentStudent(student) {
 }
@@ -33,26 +41,32 @@ void StudentMenu::show() {
         if (!(cin >> choice)) {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            choice = 0;
         }
 
         switch (choice) {
             case 1:
                 listCourses();
+                pauseForUser();
                 break;
             case 2:
                 enrollCourses();
+                pauseForUser();
                 break;
             case 3:
                 dropCourses();
+                pauseForUser();
                 break;
             case 4:
                 viewGrades();
+                pauseForUser();
                 break;
             case 5:
                 cout << "Çıkış yapıldı." << endl;
                 break;
             default:
                 cout << "Geçersiz seçim." << endl;
+                pauseForUser();
                 break;
         }
     }
@@ -67,8 +81,10 @@ void StudentMenu::listCourses() {
     }
 
     cout << "\n--- Dersler ---" << endl;
-    for (int i = 0; i < courses.size(); i++) {
-        courses[i]->printProperties();
+    for (size_t i = 0; i < courses.size(); i++) {
+        if (courses[i] != nullptr) {
+            courses[i]->printProperties();
+        }
     }
 }
 
@@ -76,11 +92,20 @@ void StudentMenu::listCourses() {
 void StudentMenu::enrollCourses() {
     int courseID;
     cout << "Ders kimliği: ";
-    cin >> courseID;
+    if (!(cin >> courseID)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Geçersiz ders kimliği." << endl;
+        return;
+    }
 
     try {
         department.enroll(&currentStudent, courseID);
         Course* c = department.findCourse(courseID);
+        if (c == nullptr) {
+            cout << "Ders bulunamadı." << endl;
+            return;
+        }
 
         cout << c->getID() << " kodlu derse (" << c->getCredits() << " kredi) kaydoldunuz." << endl;
         cout << "Toplam kredi: " << department.totalCredits(currentStudent.getID())
@@ -95,7 +120,12 @@ void StudentMenu::enrollCourses() {
 void StudentMenu::dropCourses() {
     int courseID;
     cout << "Bırakılacak ders kimliği: ";
-    cin >> courseID;
+    if (!(cin >> courseID)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Geçersiz ders kimliği." << endl;
+        return;
+    }
 
     try {
         Course* c = department.findCourse(courseID);
@@ -120,8 +150,8 @@ void StudentMenu::viewGrades() {
     bool found = false;
 
     cout << "\n--- Derslerim ve Notlarım ---" << endl;
-    for (int i = 0; i < courses.size(); i++) {
-        if (courses[i]->hasStudent(currentStudent.getID())) {
+    for (size_t i = 0; i < courses.size(); i++) {
+        if (courses[i] != nullptr && courses[i]->hasStudent(currentStudent.getID())) {
             found = true;
             courses[i]->printProperties();
             cout << "Durum: " << getCourseStatus(courses[i]->getStatus()) << endl;

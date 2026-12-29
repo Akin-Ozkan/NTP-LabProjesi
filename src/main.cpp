@@ -13,6 +13,7 @@
 #include "LetterGrading.h"
 #include "PassFailGrading.h"
 
+#include <clocale>
 #include <csignal>
 #include <iostream>
 #include <string>
@@ -41,6 +42,7 @@ void installSignalGuards() {}
 } // namespace
 
 int main() {
+    setlocale(LC_CTYPE, ".UTF-8");
     installSignalGuards();
 
     Department dept("Bilgisayar Mühendisliği");
